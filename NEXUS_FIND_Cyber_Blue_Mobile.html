@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS FIND — Cyber Blue | Free Shopping Search</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101e31;--line:#233650;--text:#edf5ff;--muted:#9db0c8;--accent:#54c7ff;--accent2:#7b8cff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#18375a 0,transparent 55%),var(--bg);color:var(--text);min-height:100vh}
+main{width:min(1040px,calc(100% - 32px));margin:0 auto;padding:56px 0 40px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:42px}.mark{width:42px;height:42px;border:1px solid #39769d;border-radius:13px;display:grid;place-items:center;color:var(--accent);font-weight:800;box-shadow:0 0 25px #1a8ac533}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}.brand{font-size:18px;font-weight:700}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 14px;letter-spacing:-.04em}h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:620px;margin:0 0 30px}
+.searchbox{display:flex;gap:10px;padding:9px;background:#0d1a2b;border:1px solid #2b4563;border-radius:17px;box-shadow:0 16px 50px #0005}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:17px;padding:13px}
+button{border:0;border-radius:12px;padding:0 23px;background:linear-gradient(135deg,var(--accent),#7b9dff);color:#061321;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{filter:brightness(1.08)}.hint{font-size:12px;color:var(--muted);margin:12px 4px 12px}
+.quicksearch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}.chip{background:#142941;border:1px solid #2b4563;color:#cfeaff;padding:9px 12px;border-radius:999px;font-size:12px}
+.store{font:inherit;text-align:left;color:var(--text);cursor:pointer;width:100%;transition:.15s}.store:hover{border-color:var(--accent);transform:translateY(-2px)}
+h2{font-size:16px;margin:0 0 14px}.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.store{background:linear-gradient(160deg,#13243a,#0e1a2b);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:95px}
+.store strong{display:block;font-size:15px;margin-bottom:6px}.store small{color:var(--muted);line-height:1.4}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+.results{display:none;margin-top:28px}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);text-decoration:none}.result:hover{border-color:var(--accent)}.result span{color:var(--muted);font-size:12px}.result b{font-size:14px}.arrow{color:var(--accent);font-size:20px}.resultwrap{display:grid;gap:8px}.resultactions{display:flex;gap:8px;flex-wrap:wrap;padding:0 4px 8px}.actionlink{display:inline-block;border:1px solid #34506f;border-radius:9px;padding:8px 10px;color:#bfe7ff;text-decoration:none;font-size:12px}.actionlink:hover{border-color:var(--accent);background:#142941}.trustnote{border:1px solid #725d32;background:#2a2417;color:#f4dca5;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}.trusttools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.trusttools a{color:#bfe7ff;text-decoration:none;border:1px solid #34506f;padding:10px 12px;border-radius:10px;font-size:13px}.trusttools a:hover{border-color:var(--accent)}
+#searchStatus{background:#17283d;border:1px solid #344e6d;border-radius:12px;padding:12px;color:#d8eaff}
+@media(max-width:620px){main{padding-top:32px}.stores{grid-template-columns:repeat(2,1fr)}.resultgrid{grid-template-columns:1fr}.searchbox{flex-direction:column}.searchbox button{padding:15px}}
+
+/* NEXUS FIND — approved Cyber Blue visual refresh */
+:root{
+  color-scheme:dark;
+  --bg:#050b16;
+  --panel:#0b1729;
+  --line:#183b5d;
+  --text:#edf7ff;
+  --muted:#91aac4;
+  --accent:#35c8ff;
+  --accent2:#287cff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(20,119,207,.28),transparent 48%),
+    radial-gradient(circle at 4% 35%,rgba(0,180,255,.08),transparent 25%),
+    radial-gradient(circle at 96% 70%,rgba(38,103,255,.08),transparent 28%),
+    #050b16;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.16;
+  background-image:linear-gradient(rgba(67,157,222,.08) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(67,157,222,.08) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:38px 0 48px}
+.logo{
+  display:flex;align-items:center;gap:14px;margin-bottom:48px;
+  padding:13px 16px;border:1px solid rgba(63,157,222,.28);
+  border-radius:17px;background:linear-gradient(110deg,rgba(9,27,48,.94),rgba(7,17,32,.76));
+  box-shadow:0 12px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+}
+.mark{
+  width:48px;height:48px;border:1px solid #2589c8;border-radius:15px;
+  display:grid;place-items:center;color:#e8faff;font-size:23px;font-weight:900;
+  background:linear-gradient(145deg,#0d6cb4,#082542 68%);
+  box-shadow:0 0 24px rgba(34,175,255,.3),inset 0 0 15px rgba(84,207,255,.18)
+}
+.brand{font-size:19px;font-weight:850;letter-spacing:.09em}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#64d7ff;text-transform:uppercase;margin-top:4px}
+h1{
+  font-size:clamp(38px,6.2vw,68px);line-height:1.02;margin:0 0 17px;
+  letter-spacing:-.055em;text-shadow:0 5px 32px rgba(29,151,255,.12)
+}
+h1 span{
+  color:#45cfff;
+  background:linear-gradient(90deg,#72e4ff,#299cff 65%,#7b9dff);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.lead{color:#afc4d9;font-size:16px;line-height:1.75;max-width:720px;margin:0 0 22px}
+.hint{font-size:12px;color:var(--muted);line-height:1.65;margin:12px 4px}
+p.hint[style*="8fe0b0"]{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;
+  color:#9cebc7!important;background:rgba(26,118,83,.12);
+  border:1px solid rgba(90,213,159,.27);border-radius:999px
+}
+.searchbox{
+  display:flex;gap:10px;padding:9px;background:rgba(7,19,35,.94);
+  border:1px solid #24618b;border-radius:18px;
+  box-shadow:0 0 0 4px rgba(27,143,218,.07),0 18px 55px rgba(0,0,0,.4),0 0 30px rgba(25,151,235,.1)
+}
+input{
+  min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);
+  font-size:17px;padding:14px 16px
+}
+input::placeholder{color:#708ba6}
+button{
+  border:1px solid rgba(142,224,255,.4);border-radius:12px;padding:0 25px;
+  background:linear-gradient(135deg,#65dcff,#278bff 72%,#3672ee);
+  color:#041321;font-weight:850;font-size:14px;cursor:pointer;
+  box-shadow:0 5px 20px rgba(25,151,255,.2);transition:transform .16s,filter .16s,box-shadow .16s
+}
+button:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 8px 25px rgba(25,151,255,.3)}
+button:focus-visible,a:focus-visible{outline:2px solid #83e6ff;outline-offset:3px}
+.quicksearch{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 34px}
+.chip{
+  background:rgba(12,35,58,.86);border:1px solid #244c70;color:#c7eaff;
+  padding:9px 13px;border-radius:999px;font-size:12px;box-shadow:inset 0 1px rgba(255,255,255,.025)
+}
+.chip:hover{background:#123b60;border-color:#38bfff}
+h2{font-size:17px;letter-spacing:.01em;margin:0 0 15px;color:#eaf7ff}
+#storeCards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px
+}
+.store{
+  font:inherit;text-align:left;color:var(--text);cursor:pointer;width:100%;
+  transition:transform .16s,border-color .16s,box-shadow .16s
+}
+.store:hover{border-color:#39caff;transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,135,230,.13)}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.store{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(15,38,62,.98),rgba(8,21,37,.98));
+  border:1px solid #1b4265;border-radius:15px;padding:18px;min-height:100px;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 25px rgba(0,0,0,.12)
+}
+.store:after{
+  content:"";position:absolute;inset:0 auto 0 0;width:2px;
+  background:linear-gradient(transparent,#37caff,transparent);opacity:.55
+}
+.store strong{display:block;font-size:15px;margin-bottom:7px;color:#effaff}
+.store small{color:#91abc5;line-height:1.5}
+.results{display:none;margin-top:30px}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;
+  background:linear-gradient(120deg,#102a45,#0b1a2d);
+  border:1px solid #204b70;border-radius:13px;color:var(--text);text-decoration:none;
+  transition:border-color .15s,transform .15s
+}
+.result:hover{border-color:#40caff;transform:translateY(-2px)}
+.result span{color:#9bb3cc;font-size:12px}
+.result b{font-size:14px}.arrow{color:#53d5ff;font-size:22px}
+.resultwrap{display:grid;gap:8px}
+.resultactions{display:flex;gap:8px;flex-wrap:wrap;padding:0 4px 8px}
+.actionlink{
+  display:inline-block;border:1px solid #285477;border-radius:9px;padding:8px 11px;
+  color:#bfeaff;text-decoration:none;font-size:12px;background:rgba(10,32,52,.7);
+  transition:background .15s,border-color .15s
+}
+.actionlink:hover{border-color:#43caff;background:#123553}
+.trustnote{
+  border:1px solid #6a5830;background:linear-gradient(120deg,#2b2518,#201e19);
+  color:#f4dfae;border-radius:13px;padding:14px;font-size:12px;line-height:1.65;margin:14px 0
+}
+.trusttools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.trusttools a{
+  color:#bfeaff;text-decoration:none;border:1px solid #285477;
+  background:#0d2137;padding:10px 13px;border-radius:10px;font-size:13px
+}
+.trusttools a:hover{border-color:#45caff;background:#123553}
+#searchStatus{
+  background:rgba(14,37,61,.9);border:1px solid #285477;border-radius:12px;
+  padding:13px;color:#d8edff
+}
+#sellerPanel,#verifyPanel{
+  padding:20px;border:1px solid rgba(39,93,135,.55);border-radius:17px;
+  background:linear-gradient(145deg,rgba(11,28,47,.9),rgba(7,18,32,.92));
+  box-shadow:0 12px 32px rgba(0,0,0,.13)
+}
+#sellerPanel{margin-top:30px!important}
+#verifyPanel{margin-top:16px!important}
+footer{
+  border-top:1px solid #1b3a57;margin-top:34px;padding-top:19px;
+  color:#829bb5;font-size:12px;line-height:1.75
+}
+@media(max-width:700px){
+  main{width:min(100% - 26px,600px);padding-top:22px}
+  .logo{margin-bottom:34px}
+  .stores,#storeCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .store{padding:15px;min-height:91px}
+  .resultgrid{grid-template-columns:1fr}
+  .searchbox{flex-direction:column}
+  .searchbox button{padding:15px}
+  .lead{font-size:15px}
+}
+@media(max-width:390px){
+  .stores,#storeCards{grid-template-columns:1fr}
+  .brand{font-size:17px}
+}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><div class="mark">N</div><div><div class="brand">NEXUS FIND</div><div class="eyebrow">Cyber Blue · Egypt shopping search</div></div></div>
+  <h1>Find it.<br><span>Compare stores.</span></h1>
+  <p class="lead">Search Egyptian retailers and international marketplaces from one place. Compare listings, check seller reputation and confirm prices directly with each store — with no paid AI or subscriptions.</p>
+  <p class="hint" style="color:#8fe0b0">✓ Free edition · No AI API · No subscription · No paid backend</p>
+  <form class="searchbox" id="searchForm">
+    <input id="query" type="search" placeholder="e.g. Bloody GPW50 controller" aria-label="Product to search for" required>
+    <button type="submit" id="searchButton">Search ↗</button>
+  </form>
+  <div class="hint">For best matches, enter the exact model number. NEXUS FIND opens searches across the listed stores; it does not claim stock until you verify the seller page.</div>
+  <div class="quicksearch" aria-label="Popular searches">
+    <button type="button" class="chip" data-query="Bloody GPW50 controller">Bloody GPW50</button>
+    <button type="button" class="chip" data-query="gaming controller under 900 EGP">Gaming controllers</button>
+    <button type="button" class="chip" data-query="MSI PRO MP246 E18 monitor">MSI monitor</button>
+    <button type="button" class="chip" data-query="Logitech F310 controller">Logitech F310</button>
+  </div>
+  <section class="results" id="results" aria-live="polite">
+    <h2 id="resultTitle">Search results</h2>
+    <p id="searchStatus" class="hint">Choose a store below to open its matching search.</p>
+    <div class="resultgrid" id="links"></div>
+  </section>
+  <h2>Retailers searched</h2>
+  <div class="stores" id="storeCards">
+    <button type="button" class="store" data-store="Noon Egypt"><strong>Noon Egypt</strong><small>Retailer search</small></button>
+    <button type="button" class="store" data-store="Amazon Egypt"><strong>Amazon Egypt</strong><small>Retailer search</small></button>
+    <button type="button" class="store" data-store="Jumia Egypt"><strong>Jumia Egypt</strong><small>Marketplace search</small></button>
+    <button type="button" class="store" data-store="B.TECH"><strong>B.TECH</strong><small>Retailer search</small></button>
+    <button type="button" class="store" data-store="2B Egypt"><strong>2B Egypt</strong><small>Retailer search</small></button>
+    <button type="button" class="store" data-store="Google Shopping"><strong>Google Shopping</strong><small>Product offers</small></button>
+    <button type="button" class="store" data-store="eBay"><strong>eBay</strong><small>International marketplace</small></button>
+    <button type="button" class="store" data-store="Facebook Marketplace"><strong>Facebook Marketplace</strong><small>Local person-to-person listings</small></button>
+    <button type="button" class="store" data-store="OLX Egypt"><strong>OLX Egypt</strong><small>Local classifieds</small></button>
+    <button type="button" class="store" data-store="Dubizzle Egypt"><strong>Dubizzle Egypt</strong><small>Local classifieds</small></button>
+    <button type="button" class="store" data-store="AliExpress"><strong>AliExpress</strong><small>International marketplace</small></button>
+    <button type="button" class="store" data-store="Etsy"><strong>Etsy</strong><small>Independent sellers</small></button>
+    <button type="button" class="store" data-store="Google web search"><strong>Google web search</strong><small>Discover other stores</small></button>
+    <button type="button" class="store" data-store="Games2Egypt"><strong>Games2Egypt</strong><small>Egypt gaming retailer · site search</small></button>
+    <button type="button" class="store" data-store="Games World Egypt"><strong>Games World Egypt</strong><small>Egypt gaming retailer · site search</small></button>
+    <button type="button" class="store" data-store="GameStop"><strong>GameStop</strong><small>International retailer · availability varies</small></button>
+  </div>
+  <section class="results" id="sellerPanel" style="display:block;margin-top:24px">
+    <h2>Seller & website checker</h2>
+    <p class="hint">Use the links beside each search result to look for independent reviews and complaints. Then verify the seller identity, contact details and return policy on the actual listing.</p>
+    <div class="trustnote"><strong>Important:</strong> NEXUS FIND will not invent a seller score or call a seller “safe” without evidence. Search results and reviews can be incomplete or manipulated. Check the exact seller name, independent reviews, payment protection and return terms before buying.</div>
+    <ul class="hint" style="line-height:1.9;padding-left:20px">
+      <li>Check reviews on websites outside the marketplace.</li>
+      <li>Search the exact seller or shop name with words like “complaints” and “scam”.</li>
+      <li>Read the return, refund and warranty terms before paying.</li>
+      <li>Be cautious of unusually low prices and pressure to pay outside the platform.</li>
+      <li>Never share passwords, one-time codes or card details with a seller.</li>
+    </ul>
+    <div class="trusttools">
+      <a href="https://www.google.com/search?q=how+to+check+online+seller+reputation+reviews+scams" target="_blank" rel="noopener noreferrer">Open seller safety guide ↗</a>
+    </div>
+  </section>
+
+  <section class="results" id="verifyPanel" style="display:block;margin-top:24px">
+    <h2>How stock checking works</h2>
+    <p class="hint">Open the product result on the retailer's website and confirm the exact model is available for delivery to your area. Stock can change, and marketplace listings can be from third-party sellers.</p>
+    <div class="hint">NEXUS FIND does not automatically verify inventory or prices. Retailers do not provide one public stock feed that this simple website can safely query. A true automatic checker needs approved retailer APIs or a dedicated server integration.</div>
+  </section>
+  <footer>
+    Coverage includes Egyptian retailers, local classifieds, international marketplaces and gaming retailers. Games2Egypt and Games World Egypt are searched through Google site search; GameStop is an international retailer and availability for Egypt is not guaranteed. NEXUS FIND opens each platform's own search page; it does not scrape listings or guarantee price, stock, authenticity, seller identity or delivery. Some marketplaces require sign-in and may limit what can be viewed. This is the free edition: it has no paid AI API, subscription, backend or account connection.
+    </footer>
+</main>
+<script>
+const stores=[
+  ["Noon Egypt","https://www.noon.com/egypt-en/search/?q="],
+  ["Amazon Egypt","https://www.amazon.eg/s?k="],
+  ["Jumia Egypt","https://www.jumia.com.eg/catalog/?q="],
+  ["B.TECH","https://btech.com/en/catalogsearch/result/?q="],
+  ["2B Egypt","https://2b.com.eg/en/catalogsearch/result/?q="],
+  ["Google Shopping","https://www.google.com/search?tbm=shop&q="],
+  ["eBay","https://www.ebay.com/sch/i.html?_nkw="],
+  ["Facebook Marketplace","https://www.facebook.com/marketplace/search/?query="],
+  ["OLX Egypt","https://www.olx.com.eg/en/ads/q-"],
+  ["Dubizzle Egypt","https://www.dubizzle.com.eg/en/"],
+  ["AliExpress","https://www.aliexpress.com/w/wholesale-"],
+  ["Etsy","https://www.etsy.com/search?q="],
+  ["Google web search","https://www.google.com/search?q="],
+  ["Games2Egypt","https://www.google.com/search?q=site%3Agames2egypt.com+"],
+  ["Games World Egypt","https://www.google.com/search?q=site%3Agamesworldegypt.com+"],
+  ["GameStop","https://www.gamestop.com/search/?q="]
+];
+const form=document.getElementById('searchForm');
+const input=document.getElementById('query');
+const results=document.getElementById('results');
+const links=document.getElementById('links');
+const title=document.getElementById('resultTitle');
+const status=document.getElementById('searchStatus');
+
+function runSearch(query, onlyStore=null){
+  const q=String(query || '').trim();
+  if(!q){
+    status.textContent='Please type a product name or model first.';
+    results.style.display='block';
+    input.focus();
+    return;
+  }
+  input.value=q;
+  links.replaceChildren();
+  const matches=stores.filter(([name])=>!onlyStore || name===onlyStore);
+  title.textContent=onlyStore ? `${onlyStore} search` : `Search “${q}” across ${matches.length} marketplaces`;
+  status.textContent=`Prepared ${matches.length} marketplace search links for “${q}”. Open each result to inspect listings. Stock is NOT verified by NEXUS FIND; confirm availability on the seller's page.`;
+  for(const [name,base] of matches){
+    const wrap=document.createElement('div'); wrap.className='resultwrap';
+    const a=document.createElement('a');
+    a.className='result';
+    const searchTerm = name === 'Google web search' ? `${q} Egypt buy price in stock` : q;
+    a.href=(name==="Dubizzle Egypt")
+      ? "https://www.google.com/search?q="+encodeURIComponent("site:dubizzle.com.eg "+searchTerm)
+      : base+encodeURIComponent(searchTerm);
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.setAttribute('aria-label',`Search ${name} for ${q}`);
+    const left=document.createElement('div');
+    const b=document.createElement('b'); b.textContent=name;
+    const sub=document.createElement('div');
+    const small=document.createElement('span'); small.textContent=`Open listings for “${q}” · stock not verified`;
+    sub.append(small); left.append(b,sub);
+    const arrow=document.createElement('div'); arrow.className='arrow'; arrow.textContent='›';
+    a.append(left,arrow); wrap.append(a);
+    const actions=document.createElement('div'); actions.className='resultactions';
+    const sellerQuery=`${name} ${q} seller reviews complaints reputation Egypt`;
+    const check=document.createElement('a'); check.className='actionlink'; check.textContent='Check reputation ↗';
+    check.href='https://www.google.com/search?q='+encodeURIComponent(sellerQuery);
+    check.target='_blank'; check.rel='noopener noreferrer';
+    const complaints=document.createElement('a'); complaints.className='actionlink'; complaints.textContent='Search complaints ↗';
+    complaints.href='https://www.google.com/search?q='+encodeURIComponent(`${name} ${q} complaints scam Egypt`);
+    complaints.target='_blank'; complaints.rel='noopener noreferrer';
+    const reviews=document.createElement('a'); reviews.className='actionlink'; reviews.textContent='Search independent reviews ↗';
+    reviews.href='https://www.google.com/search?q='+encodeURIComponent(`${name} ${q} independent reviews`);
+    reviews.target='_blank'; reviews.rel='noopener noreferrer';
+    actions.append(check,complaints,reviews); wrap.append(actions); links.append(wrap);
+  }
+  results.style.display='block';
+  results.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+form.addEventListener('submit', event=>{
+  event.preventDefault();
+  runSearch(input.value);
+});
+document.querySelectorAll('[data-query]').forEach(button=>{
+  button.addEventListener('click',()=>runSearch(button.dataset.query));
+});
+document.querySelectorAll('[data-store]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    if(!input.value.trim()){
+      status.textContent='Type a product above first, then choose a store.';
+      results.style.display='block'; input.focus(); return;
+    }
+    runSearch(input.value,button.dataset.store);
+  });
+});
+
+
+</script>
+</body>
+</html>
